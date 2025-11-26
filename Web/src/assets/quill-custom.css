@@ -1,0 +1,110 @@
+/* Quill Editor Custom Styles - Override conflicts with backend.css */
+
+/* Fix list styling */
+.ql-editor ul,
+.ql-editor ol {
+  padding-left: 1.5em;
+}
+
+.ql-editor li {
+  list-style-type: disc;
+  padding-left: 0;
+}
+
+.ql-editor li:not(.ql-direction-rtl)::before {
+  margin-left: -1.5em;
+  margin-right: 0.3em;
+  text-align: right;
+}
+
+.ql-editor li.ql-indent-1:not(.ql-direction-rtl) {
+  padding-left: 3em;
+}
+
+.ql-editor ol li {
+  counter-reset: list-1 list-2 list-3 list-4 list-5 list-6 list-7 list-8 list-9;
+  counter-increment: list-0;
+  list-style-type: none;
+}
+
+.ql-editor ol li:before {
+  content: counter(list-0, decimal) '. ';
+}
+
+.ql-editor ul > li::before {
+  content: '\2022';
+}
+
+/* Better spacing for content */
+.ql-editor {
+  padding: 20px;
+  min-height: 300px;
+}
+
+.ql-editor h1 {
+  font-size: 2em;
+  margin-bottom: 0.5em;
+  font-weight: 600;
+}
+
+.ql-editor h2 {
+  font-size: 1.5em;
+  margin-bottom: 0.5em;
+  font-weight: 600;
+}
+
+.ql-editor h3 {
+  font-size: 1.25em;
+  margin-bottom: 0.5em;
+  font-weight: 600;
+}
+
+.ql-editor p {
+  margin-bottom: 1em;
+  line-height: 1.6;
+}
+
+.ql-editor ul,
+.ql-editor ol {
+  margin-bottom: 1em;
+}
+
+/* Toolbar styling */
+.ql-toolbar.ql-snow {
+  border: 1px solid #e0e0e0;
+  background: #f8f9fa;
+  border-radius: 4px 4px 0 0;
+  padding: 8px;
+}
+
+.ql-container.ql-snow {
+  border: 1px solid #e0e0e0;
+  border-top: none;
+  border-radius: 0 0 4px 4px;
+  font-family: inherit;
+}
+
+/* Better button states */
+.ql-toolbar button:hover,
+.ql-toolbar button:focus,
+.ql-toolbar button.ql-active {
+  color: #0084ff;
+}
+
+.ql-toolbar button:hover .ql-stroke,
+.ql-toolbar button:focus .ql-stroke,
+.ql-toolbar button.ql-active .ql-stroke {
+  stroke: #0084ff;
+}
+
+.ql-toolbar button:hover .ql-fill,
+.ql-toolbar button:focus .ql-fill,
+.ql-toolbar button.ql-active .ql-fill {
+  fill: #0084ff;
+}
+
+/* Placeholder styling */
+.ql-editor.ql-blank::before {
+  color: #999;
+  font-style: italic;
+}
